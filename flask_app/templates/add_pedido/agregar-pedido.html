@@ -1,0 +1,106 @@
+{% extends 'add_pedido/base.html' %}
+
+{% block title %}
+    Agregar Pedido
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" type=text/css href="{{ url_for('static', filename='css/add_pedido.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="all_container">
+    <div class="retorno">
+        <form action="{{ url_for('añadir_pedido') }}" method="post">
+            <button type="submit" class="boton" name="boton" value="volver">Volver a la pagina principal</button>
+        </form>
+    </div>
+
+    <div id="content" class="contenido">
+        <h1 class="titulo">Agregar Pedido</h1>
+        <form action="{{ url_for('añadir_pedido') }}" class="formulario" id="agregar-pedido-form" method="post" enctype="multipart/form-data">
+
+            <div id="fruta-o-verdura-input" class="inputs">
+                <label>Tipo de producto</label>
+                <select class="input-style" id="opcion-ver" name="tipo de producto" onchange="mostrarOpciones()">
+                    <option value="">Escoge una categoria</option>
+                    <option value="fruta">Fruta</option>
+                    <option value="verdura">Verdura</option>
+                </select>
+                <p id="fruta-o-verdura-error" style="margin-top:-1px; color:red; display:none;"> Escoge una categoria</p>
+            </div>
+
+            <input type="hidden" id="frutasyverduras" value="{{ opciones }}">
+
+            <div id="opciones-frutas" class="inputs" style="display: none;">
+                <p>Escoge de 1 a 5 frutas</p>
+                <div class="form-box" id="todas-las-frutas"></div>
+                <p id="opciones-frutas-error" style="margin-top:-1px; color:red; display:none;"></p>
+            </div>
+
+            <div id="opciones-verduras" class="inputs" style="display: none;">
+                <p>Escoge de 1 a 5 verduras</p>
+                <div class="form-box" id="todas-las-verduras"></div>
+                <p id="opciones-verduras-error" style="margin-top:-1px; color:red; display:none;"></p>
+            </div>
+
+            <div id="descripcion-input" class="inputs">
+                <label for="descripcion">Descripcion</label> 
+                <textarea class="input-style" name="descripcion" id="descripcion" cols="50" rows="4" placeholder="Describa que es lo que busca (opcional)"></textarea>
+            </div>
+
+            <input type="hidden" id="DiccRegyCom" value="{{ lugares }}">
+
+            <div id="region-input" class="inputs">
+                <label>Region</label>
+                <select class="input-style" id="ver-regiones" name="region" onchange="cambiarComunas()">
+                    <option value="">Escoge tu region</option>
+                </select>
+                <p id="region-input-error" style="margin-top:-1px; color:red; display:none;"> Escoge una region </p>
+            </div>
+
+            <div id="comuna-imput" class="inputs">
+                <label>Comuna</label>
+                <select class="input-style" id="ver-comunas" name="comuna">
+                    <option value="">Escoge tu comuna</option>
+                </select>
+                <p id="comuna-input-error" style="margin-top:-1px; color:red; display:none;"> Escoge una comuna</p>
+            </div>
+
+            <div id="nombre-input" class="inputs">
+                <label>Nombre del comprador</label>
+                <input class="input-style" type="text" name="nombre" size="80" placeholder="Nombre Apellido">
+                <p id="nombre-input-error" style="margin-top:-1px; color:red; display:none;"></p>
+            </div>
+
+            <div id="email-input" class="inputs">
+                <label>E-mail</label>
+                <input class="input-style" type="text" name="mail" size="30" placeholder="ejemplo@gmail.com">
+                <p id="email-input-error" style="margin-top:-1px; color:red; display:none;"></p>
+            </div>
+
+            <div id="telefono-input" class="inputs">
+                <label>Numero telefonico</label>
+                <input class="input-style" type="text" name="telefono" placeholder="X XXXX XXXX" size="15">
+                <p id="telefono-input-error" style="margin-top:-1px; color:red; display:none; text-align: center;"></p>
+            </div>
+
+            <div class="inputs">
+                <button class="boton" type="button" id="boton-submit">Agregar producto(s)</button>
+            </div>
+        </form>
+
+        <div class="submited" id="confirmation-msg" style="display: none;">
+            <p>¿Confirma el registro de este pedido?</p>
+            <div>
+                <button class="boton" id="confirmar" type="button" name="boton" value="añadir">Sí, confirmo</button>
+                <button class="boton" id="no-confirmar">No, quiero volver al formulario</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascript %}
+    <script src="{{ url_for('static', filename='js/add_pedido.js') }}"></script>
+{% endblock %}

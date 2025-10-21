@@ -1,0 +1,48 @@
+{% extends "statistics/base.html" %}
+
+{% block title %}
+    Pagina Principal
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" type=text/css href="{{ url_for('static', filename='css/statistics.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="all-container">
+    <div class="retorno">
+        <form action="{{ url_for('ver_estadisticas') }}" method="post">
+            <button type="submit" class="boton" name="boton" value="volver">Volver a la pagina principal</button>
+        </form>
+    </div>
+    
+    <div class="container">
+        <h1>Estadisticas de la pagina</h1>
+        <div class="ambos-grafos">
+            <div class="graph_container">
+                <figure class="highcharts-figure">
+                    <div id="grafico1"></div>
+                    <p class="highcharts-description">
+                        Este grafico muestra los productos que hay en la pagina <br>
+                        agrupados por categoria
+                    </p>
+                </figure>
+            </div>
+            <div class="graph_container">
+                <figure class="highcharts-figure">
+                    <div id="grafico2"></div>
+                    <p class="highcharts-description">
+                        Este grafico muestra la cantidad de pedidos <br>
+                        agrupados por comuna
+                    </p>
+                </figure>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascript %}
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="{{ url_for('static', filename='js/statistics.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "info_pedido/base.html" %}
+
+{% block title %}
+    Informacion del pedido
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" type=text/css href="{{ url_for('static', filename='css/info_pedido.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="retorno">
+        <form action="{{ url_for('info_pedido') }}" method="post">
+            <button class="botones" name="boton" value="salir"> Volver a la pagina principal </button>
+        </form>
+    </div>
+    <div class="content">
+        <h1> Informacion del pedido</h1>
+        <div class="container">
+            <div class="organizer">
+                <div class="box">
+                    <p>Categoria</p>
+                    <p class="res" id="texto0">{{ info.tipo }}</p>
+                </div>
+                <div class="box">
+                    <p>Producto(s)</p>
+                    <p class="res" id="texto1">{{ info.opciones }}</p>
+                </div>
+                <div class="box">
+                    <p>Region</p>
+                    <p class="res" id="texto2">{{ info.region }}</p>
+                </div>
+                <div class="box">
+                    <p>Comuna</p>
+                    <p class="res" id="texto3">{{ info.comuna }}</p>
+                </div>
+                <div class="box">
+                    <p>Comprador</p>
+                    <p class="res" id="texto4">{{ info.nombre }}</p>
+                </div>
+            </div>
+        </div>
+        <form action="{{ url_for('info_pedido') }}" method="post">
+            <button class="botones" name="boton" value="volver"> Volver a ver los productos </button>
+        </form>
+    </div>
+{% endblock %}
+
+{% block javascript %}
+    <script src="{{ url_for('static', filename='js/info_pedido.js') }}"></script>
+{% endblock %}

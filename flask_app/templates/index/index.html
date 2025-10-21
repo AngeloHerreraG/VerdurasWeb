@@ -1,0 +1,29 @@
+{% extends "index/base.html" %}
+
+{% block title %}
+    Pagina Principal
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" type=text/css href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="all_container">
+        <div class="titulo">
+            Catalogo de frutas y verduras
+        </div>
+        {% if mensaje %}
+            <p class="titulo" style="color: lime; margin-top: -60px; margin-bottom: -25px; font-size: 25px; font-style: italic;">{{ mensaje }}</p>
+        {% endif %}
+        <div class="botones">
+            <form action="{{ url_for('index')}}" method="post">
+                <button type="submit" class="boton_1" name="boton" value="agregar_pdt"> Agregar producto </button>
+                <button type="submit" class="boton_1" name="boton" value="ver_pdt"> Ver productos </button>
+                <button type="submit" class="boton_1" name="boton" value="agregar_ped"> Agregar pedidos </button>
+                <button type="submit" class="boton_1" name="boton" value="ver_ped"> Ver pedidos </button>
+                <button type="submit" class="boton_1" name="boton" value="estadisticas"> Ver estadisticas </button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

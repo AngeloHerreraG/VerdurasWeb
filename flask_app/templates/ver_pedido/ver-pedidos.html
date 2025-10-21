@@ -1,0 +1,66 @@
+{% extends "ver_pedido/base.html" %}
+
+{% block title %}
+    Ver pedidos
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" type=text/css href="{{ url_for('static', filename='css/ver_pedidos.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="all_container">
+        <div class="retorno">
+            <form action="{{ url_for('ver_pedidos')}}" method="post">
+                <button type="submit" class="boton" name="boton" value="volver"> Volver a la pagina principal </button>
+            </form>
+        </div>
+        <input type="hidden" id="ver_url" value="{{ url_for('ver_pedidos')}}">
+        <div class="contenido">
+            <div>
+                <h1 style="margin-bottom: 40px;"> Catalogo de pedidos </h1>
+            </div>
+            <div class="container">
+                <table class="tabla-info">
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;" scope="col"> Tipo </th>
+                            <th style="width: 150px;" scope="col"> Producto(s) </th>
+                            <th scope="col"> Region </th>
+                            <th style="width: 150px;" scope="col"> Comuna </th>
+                            <th style="width: 150px;" scope="col"> Nombre Comprador </th>
+                        </tr>
+                    </thead>
+                    <tbody id="datos">
+                        {% if lista %}
+                            {% for p in lista %}
+                                <tr class="fila" onclick="verInfo(this)">
+                                    <td> {{ p.tipo }} </td>
+                                    <td> {{ p.producto }} </td>
+                                    <td> {{ p.region }} </td>
+                                    <td> {{ p.comuna }} </td>
+                                    <td> {{ p.comprador }} </td>
+                                </tr>
+                            {% endfor %}
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            <div class = "paginar">
+                <form action="{{ url_for('ver_pedidos')}}" method="post">
+                    <input type="hidden" name="nPagina" value="{{nPagina}}">
+                    <button class="boton" type="submit" name="boton" value="anterior" {% if nPagina==1 %} disabled {% endif %}> Anterior </button>
+                </form>
+                <p style="font-size: larger; margin-left: 10px; margin-right: 10px; padding: 10px;"> {{nPagina}} </p>
+                <form action="{{ url_for('ver_pedidos')}}" method="post">
+                    <input type="hidden" name="nPagina" value="{{nPagina}}">
+                    <button class="boton" type="submit" name="boton" value="siguiente" {% if nPagina==maxPag %} disabled {% endif %}> Siguiente </button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript %}
+    <script src="{{ url_for('static', filename='js/ver_pedidos.js') }}"></script>
+{% endblock %}

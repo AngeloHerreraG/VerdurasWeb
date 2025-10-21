@@ -1,0 +1,107 @@
+body, html{
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    box-sizing: border-box;
+    background-image: url(https://radiolautarotalca.cl/wp-content/uploads/2024/01/frutas-y-verduras-24062020.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.032); /* Color de fondo semi-transparente */
+    background-attachment: fixed;
+    z-index: -1;
+    backdrop-filter: blur(5px);
+}
+
+.all_container{
+    margin: 0 auto;
+    margin-top: 10px;
+    color: white;
+    z-index: 2;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.retorno {
+    text-align: right;
+    margin-top: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.boton {
+    padding: 10px;
+    font-size: large;
+    cursor: pointer;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: solid white;
+    border-radius: 10px;
+    background-color: rgb(0, 0, 0, 0.5);
+    color: white;
+}
+
+.boton:disabled {
+    border: solid dimgrey;
+    color: dimgrey ;    
+    cursor: default;
+}
+
+.contenido {
+    border: 3px solid white;
+    border-radius: 20px;
+    text-align: center;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 2px solid black;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.paginar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+th, td {
+    padding: 5px;
+}
+
+.tabla-info{
+    text-align: center;
+    border: 1px solid black;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.tabla-info tbody tr:hover {
+    background-color: rgb(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
+.fila {
+    border: 2px solid black;
+}
